@@ -1,0 +1,30 @@
+{
+  "name": "@quantovainc/qstamp-midnight",
+  "version": "0.1.0",
+  "description": "Post quantum content timestamp anchoring for the Midnight network",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node test/commitment.test.mjs",
+    "compile:contract": "compact compile contract/QStamp.compact contract/managed/QStamp"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/midnight-js-contracts": "5.0.1",
+    "@midnight-ntwrk/midnight-js-types": "5.0.1",
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "5.0.1"
+  },
+  "files": [
+    "src/",
+    "contract/",
+    "test/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quantova/qstamp-midnight.git"
+  },
+  "homepage": "https://github.com/Quantova/qstamp-midnight"
+}

@@ -1,0 +1,43 @@
+{
+  "version": { "major": 3, "minor": 1 },
+  "do_communications_commitment": true,
+  "inputs": [
+    { "name": "%kind.0", "type": "Scalar<BLS12-381>" },
+    { "name": "%size.1", "type": "Scalar<BLS12-381>" },
+    { "name": "%root.2", "type": "Scalar<BLS12-381>" },
+    { "name": "%root.3", "type": "Scalar<BLS12-381>" }
+  ],
+  "outputs": [
+    "Scalar<BLS12-381>",
+    "Scalar<BLS12-381>"
+  ],
+  "instructions": [
+    { "op": "constrain_bits", "val": "%kind.0", "bits": 64 },
+    { "op": "constrain_bits", "val": "%size.1", "bits": 64 },
+    { "op": "constrain_bits", "val": "%root.2", "bits": 8 },
+    { "op": "constrain_bits", "val": "%root.3", "bits": 248 },
+    { "op": "persistent_hash", "output": "%bytes.4", "alignment": [{ "tag": "atom", "value": { "length": 32, "tag": "bytes" } }, { "tag": "atom", "value": { "length": 32, "tag": "bytes" } }], "inputs": ["0x00", "0x515354414d502f414e43484f522f5631", "%root.2", "%root.3"] },
+    { "op": "bytes_into_natives", "outputs": ["%commitment.5", "%commitment.6"], "bytes": "%bytes.4" },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.7", "guard": null },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x30"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x50", "0x01", "0x01", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x10", "0x01", "0x01", "0x20", "%commitment.6", "%commitment.5"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x18"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0d", "0x01", "0x01", "%t.7"] },
+    { "op": "cond_select", "output": "%t.8", "bit": "%t.7", "a": "0x00", "b": "0x01" },
+    { "op": "assert", "cond": "%t.8" },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%seq.9", "guard": null },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x30"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x50", "0x01", "0x01", "0x01"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0d", "0x01", "0x08", "%seq.9"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x70", "0x01", "0x01", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x10", "0x01", "0x01", "0x20", "%commitment.6", "%commitment.5"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x11", "0x01", "0x04", "0x08", "0x08", "0x20", "0x08", "%kind.0", "%size.1", "%root.2", "%root.3", "%seq.9"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x91"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0xa1"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x70", "0x01", "0x01", "0x01"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0e", "0x01"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0xa1"] },
+    { "op": "output", "vals": ["%commitment.6", "%commitment.5"] }
+  ]
+}

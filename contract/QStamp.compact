@@ -1,0 +1,32 @@
+pragma language_version 0.28;
+import CompactStandardLibrary;
+
+// Qstamp anchor for Midnight. Records a public, domain separated commitment to
+// off chain content so the content can later be proven to have existed and to
+// be unchanged. Only the commitment is stored, never the content.
+
+export struct AnchorRecord {
+  kind: Uint<64>,
+  size: Uint<64>,
+  root: Bytes<32>,
+  seq: Uint<64>,
+}
+
+export ledger anchors: Map<Bytes<32>, AnchorRecord>;
+export ledger anchorCount: Counter;
+
+export circuit anchor(kind: Uint<64>, size: Uint<64>, root: Bytes<32>): Bytes<32> {
+  const commitment = persistentHash<Vector<2, Bytes<32>>>(
+    [pad(32, "QSTAMP/ANCHOR/V1"), disclose(root)]
+  );
+  assert(!anchors.member(commitment), "already anchored");
+  const seq = anchorCount.read() as Uint<64>;
+  anchors.insert(commitment, AnchorRecord {
+    kind: disclose(kind),
+    size: disclose(size),
+    root: disclose(root),
+    seq: seq
+  });
+  anchorCount.increment(1);
+  return commitment;
+}
