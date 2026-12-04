@@ -7,15 +7,30 @@
   "main": "src/index.mjs",
   "scripts": {
     "test": "node test/commitment.test.mjs",
-    "compile:contract": "compact compile contract/QStamp.compact contract/managed/QStamp"
+    "compile:contract": "compact compile contract/QStamp.compact contract/managed/QStamp",
+    "anchor:preview": "node scripts/run-preview.mjs"
   },
   "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
     "@midnight-ntwrk/midnight-js-contracts": "5.0.1",
-    "@midnight-ntwrk/midnight-js-types": "5.0.1",
-    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "5.0.1"
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-level-private-state-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-node-zk-config-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-protocol": "5.0.1",
+    "@midnight-ntwrk/midnight-js-types": "5.0.1"
+  },
+  "devDependencies": {
+    "@midnight-ntwrk/testkit-js": "5.0.1",
+    "@midnightntwrk/wallet-sdk": "2.0.1",
+    "pino": "9.5.0",
+    "pino-pretty": "11.3.0",
+    "rxjs": "7.8.1",
+    "ws": "8.18.0"
   },
   "files": [
     "src/",
+    "scripts/",
     "contract/",
     "test/",
     "README.md",

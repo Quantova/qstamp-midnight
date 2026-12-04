@@ -1,5 +1,7 @@
 # Qstamp for Midnight
 
+This project extends the Midnight Network with additional developer tooling.
+
 Qstamp anchors a post quantum timestamp of off chain content on the Midnight network. Content is reduced to a Merkle root with domain separated SHA3-256 leaves following RFC 9162, and a Compact contract records that root on chain as public state. Later anyone can recompute the root from the content and prove it existed at the anchoring block and is unchanged. Only the root is published, never the content.
 
 ## Contract
@@ -8,10 +10,35 @@ Qstamp anchors a post quantum timestamp of off chain content on the Midnight net
 
 ## SDK
 
-`src/commitment.mjs` builds the Merkle root from content digests. The anchoring and verification helpers wrap the compiled contract through midnight-js. The commitment core has a self test in `test/commitment.test.mjs`.
+`src/commitment.mjs` builds the Merkle root from content digests. `src/anchor.mjs` deploys the contract, anchors a root through the `anchor` circuit and verifies an anchoring by reading the public state back from the indexer and checking the stored root against the recomputed root. `src/providers.mjs` assembles the wallet and the midnight-js providers. The commitment core has a self test in `test/commitment.test.mjs`.
+
+## Run the live anchor and verify
+
+The run needs a local proof server and a funded wallet. The proof server builds the zero knowledge proof for each transaction and runs on the machine, so witness data never leaves it.
+
+1. Start a proof server for the ledger 9 networks.
+
+   ```
+   docker run -d --name proof-server -p 127.0.0.1:6300:6300 midnightntwrk/proof-server:9.0.2
+   ```
+
+2. Install dependencies.
+
+   ```
+   npm install
+   ```
+
+3. Set a funded wallet seed and run against Preview. A Preview wallet holds test tokens from the Midnight faucet, which the run prints the address and the faucet page for if the wallet is empty.
+
+   ```
+   export MIDNIGHT_WALLET_SEED=<32 byte hex seed of a Preview wallet>
+   npm run anchor:preview -- "any content to timestamp"
+   ```
+
+The script builds the wallet, syncs it, waits until it is funded, deploys the anchor contract, anchors the SHA3-256 digest of the content, then reads the public state back and confirms the stored root matches the recomputed root. It prints the contract address and the anchoring transaction hash. Set `MIDNIGHT_NETWORK=local` with a local node, indexer and proof server to run against a local devnet instead, or set `MIDNIGHT_CONTRACT_ADDRESS` to reuse an existing deployment.
 
 ## Status
 
-The contract compiles and the commitment core passes its self test. The live anchor and verify path against a Midnight network is prepared and runs once a deployment target and a funded wallet are set.
+The contract compiles, the commitment core passes its self test, and the anchor and verify path is implemented against midnight-js. The first on chain anchor records its contract address and a sample commitment here.
 
 Copyright 2026 Quantova Inc. Licensed under Apache-2.0.
