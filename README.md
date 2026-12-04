@@ -10,7 +10,7 @@ Qstamp anchors a post quantum timestamp of off chain content on the Midnight net
 
 ## SDK
 
-`src/commitment.mjs` builds the Merkle root from content digests. `src/anchor.mjs` deploys the contract, anchors a root through the `anchor` circuit and verifies an anchoring by reading the public state back from the indexer and checking the stored root against the recomputed root. `src/providers.mjs` assembles the wallet and the midnight-js providers. The commitment core has a self test in `test/commitment.test.mjs`.
+`src/commitment.mjs` builds the Merkle root from content digests. `src/anchor.mjs` deploys the contract, anchors a root through the `anchor` circuit and verifies an anchoring by reading the public state back from the indexer and checking the stored root against the recomputed root. `src/providers.mjs` assembles the wallet and the midnight-js providers. `test/commitment.test.mjs` self tests the commitment core, and `test/anchor.sim.test.mjs` runs the anchor circuit in the compact runtime simulator and checks that it stores the recomputed root, rejects a repeat and verifies, with no network. Run both with `npm test`.
 
 ## Run the live anchor and verify
 
@@ -39,6 +39,6 @@ The script builds the wallet, syncs it, waits until it is funded, deploys the an
 
 ## Status
 
-The contract compiles, the commitment core passes its self test, and the anchor and verify path is implemented against midnight-js. The first on chain anchor records its contract address and a sample commitment here.
+The contract compiles, the commitment core and the anchor circuit pass offline self tests, and the live anchor and verify path is implemented against midnight-js. The first on chain anchor records its contract address and a sample commitment here.
 
 Copyright 2026 Quantova Inc. Licensed under Apache-2.0.

@@ -21,10 +21,11 @@
 import { createHash } from 'node:crypto';
 import { WebSocket } from 'ws';
 import pino from 'pino';
-import { MidnightWalletProvider, syncWallet, waitForFunds } from '@midnight-ntwrk/testkit-js';
+import { MidnightWalletProvider, syncWallet } from '@midnight-ntwrk/testkit-js';
 import { getConfig, buildProviders } from '../src/providers.mjs';
 import { deploy, anchor, verify } from '../src/anchor.mjs';
 import { zkConfigPath } from '../contract/index.mjs';
+import { waitForFunding } from './wallet.mjs';
 
 // midnight-js uses GraphQL subscriptions, which need a WebSocket global in Node.
 globalThis.WebSocket = WebSocket;
@@ -72,8 +73,7 @@ const main = async () => {
     await syncWallet(wallet.wallet, 0, syncTimeout);
 
     if (isRemote) {
-      console.log(`\nwaiting for funds. If the wallet is empty, fund it with test tokens at ${cfg.faucet}`);
-      await waitForFunds(wallet.wallet, env, true, wallet.unshieldedKeystore);
+      await waitForFunding(logger, wallet.wallet, wallet.unshieldedKeystore, env, { label: 'qstamp wallet' });
     }
 
     const providers = buildProviders(wallet, zkConfigPath, cfg);
@@ -90,8 +90,9 @@ const main = async () => {
 
     console.log('\nanchoring root ...');
     const res = await anchor(providers, address, digests, { kind: 1 });
+    const txHash = res.txHash ?? res.txId;
     console.log(`root        ${toHex(res.root)}`);
-    console.log(`tx hash     ${res.txHash}`);
+    console.log(`tx hash     ${txHash}`);
     console.log(`block       ${res.blockHeight}`);
 
     console.log('\nverifying from public state ...');
@@ -101,7 +102,7 @@ const main = async () => {
       console.log(`commitment ${toHex(v.commitment)}  kind ${v.record.kind}  size ${v.record.size}  seq ${v.record.seq}`);
       console.log(`anchor count ${v.anchorCount}`);
       console.log(`\ncontract address  ${address}`);
-      console.log(`anchor tx hash    ${res.txHash}`);
+      console.log(`anchor tx hash    ${txHash}`);
     } else {
       console.log('NOT VERIFIED  no stored record carries the recomputed root');
       process.exitCode = 1;

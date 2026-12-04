@@ -47,14 +47,17 @@ export const deploy = async (providers) => {
 // root and calls the anchor circuit, returning the transaction identity.
 export const anchor = async (providers, contractAddress, digests, { kind = 1, opts } = {}) => {
   const { kind: k, size, root } = buildAnchorInput(digests, { kind, opts });
+  // The circuit takes Bytes<32>, a 32 byte Uint8Array.
+  const rootArg = Uint8Array.from(root);
   const result = await submitCallTx(providers, {
     compiledContract: CompiledQStampContract,
     contractAddress,
     privateStateId: PRIVATE_STATE_ID,
     circuitId: ANCHOR_CIRCUIT,
-    args: [k, size, root],
+    args: [k, size, rootArg],
   });
-  return { txHash: result.public.txHash, blockHeight: result.public.blockHeight, root, kind: k, size };
+  const pub = result.public ?? {};
+  return { txHash: pub.txHash, txId: pub.txId, blockHeight: pub.blockHeight, root, kind: k, size };
 };
 
 // Read the anchor count from the public contract state.

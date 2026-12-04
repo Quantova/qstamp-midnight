@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "main": "src/index.mjs",
   "scripts": {
-    "test": "node test/commitment.test.mjs",
+    "test": "node test/commitment.test.mjs && node test/anchor.sim.test.mjs",
     "compile:contract": "compact compile contract/QStamp.compact contract/managed/QStamp",
     "anchor:preview": "node scripts/run-preview.mjs"
   },
