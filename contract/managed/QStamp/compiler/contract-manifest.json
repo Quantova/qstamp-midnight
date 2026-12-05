@@ -21,21 +21,39 @@
     },
     "index.js": {
       "type": "file",
-      "size": 29409,
-      "hash": "6df71d68c8af85a4bb6d4342ca30a96b44eeda552e921f18a30443ae310a135e"
+      "size": 29490,
+      "hash": "e18b576057e421e11647248359d382e41cb81a9b6129d11100b3f4b0f7caf6b8"
     },
     "index.js.map": {
       "type": "file",
-      "size": 1141,
-      "hash": "c27c045847be81b2b78ef8957deb6868c57e1db98f934be3771a2e4092e6a540"
+      "size": 1131,
+      "hash": "688626cc20c2094bdcea75e64300523fff5c2d965a527a28bf30df480ddb9b16"
     }
   },
   "zkir": {
     "type": "directory",
+    "anchor.bzkir": {
+      "type": "file",
+      "size": 834,
+      "hash": "19c5bb8cd43c34bc9256c61139e2967897072019f447d77ede3ed563216e5cd9"
+    },
     "anchor.zkir": {
       "type": "file",
       "size": 2775,
       "hash": "9e14d1e427127d05fed3823ddcca695ffef27605b5e43449e7717ad2bf85f154"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "anchor.prover": {
+      "type": "file",
+      "size": 11277394,
+      "hash": "8450e173de7e26e35601a719210cfbc30c6943599106864e589355ba83ded7f0"
+    },
+    "anchor.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "475f2a6cc3f9baadc9bd2bc79dd62c4b0bc4d9021b9818a34b35d15dc63e5ad3"
     }
   }
 }

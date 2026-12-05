@@ -464,7 +464,9 @@ const _emptyContext = {
 };
 const _dummyContract = new Contract({ });
 export const pureCircuits = {};
-export const expectedVk = {};
+export const expectedVk = {
+  'anchor': '475f2a6cc3f9baadc9bd2bc79dd62c4b0bc4d9021b9818a34b35d15dc63e5ad3',
+};
 
 export const circuitSignatures = {
   'anchor': {pure: false, provable: true, argumentTypes: [{tag: 'Uint', maxval: '18446744073709551615'}, {tag: 'Uint', maxval: '18446744073709551615'}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Bytes', length: 32}},

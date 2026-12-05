@@ -18,7 +18,7 @@ export const buildProviders = (wallet, zkConfigPath, config) => {
   return {
     privateStateProvider: levelPrivateStateProvider({
       privateStateStoreName: `qstamp-${Date.now()}`,
-      privateStoragePasswordProvider: () => 'qstamp-local-private-state',
+      privateStoragePasswordProvider: () => 'Qstamp-Private-State-9',
       accountId: wallet.getCoinPublicKey(),
     }),
     publicDataProvider: indexerPublicDataProvider(config.indexer, config.indexerWS),

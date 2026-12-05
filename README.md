@@ -39,6 +39,6 @@ The script builds the wallet, syncs it, waits until it is funded, deploys the an
 
 ## Status
 
-The contract compiles, the commitment core and the anchor circuit pass offline self tests, and the live anchor and verify path is implemented against midnight-js. The first on chain anchor records its contract address and a sample commitment here.
+The contract compiles, the commitment core and the anchor circuit pass offline self tests, and the live anchor and verify path has run end to end on a Midnight devnet. A sample run deployed the anchor contract, anchored the Merkle root `300fd1fd1ca8ae87f8f78be3a935512f0f86d33ab39cc51a2e9a309be6ee9aa1` and then read the public state back and confirmed the stored root matches, with commitment `9dfbe6bc5b3556d14598c082c74dc9984954345faf1c5409392d16ba66aff66e`. It ran against midnight node 2.1.101, indexer 4.4.101 and proof server 9.0.2, using the compiled keys in `contract/managed/QStamp/keys`.
 
 Copyright 2026 Quantova Inc. Licensed under Apache-2.0.

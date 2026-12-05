@@ -1,8 +1,8 @@
 {
   "version": 3,
   "file": "index.js",
-  "sourceRoot": "../../../../",
+  "sourceRoot": "",
   "sources": ["contract/QStamp.compact", "compiler/zkir-v3-library.compact"],
   "names": [],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;MAiBA,AAAA,MAcC;;;;;cAdqB,MAAc;cAAE,MAAc;cAAE,MAAe;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;yCAA/C,MAAc,+BAAE,MAAc,+BAAE,MAAe;;;;;;;;;8CAA/C,MAAc;8CAAE,MAAc;8CAAE,MAAe;;;;OAcpE;;;;GACA;EAhCD;;;;;;;;;;;;;;;;;;;;;;;;;;;IAcA;;;;;;;;;;yEAAoD;IACpD;;;;;;;;;yEAAmC;;;;;;;GAiBlC;EChCD,AAAA,kBAAA;oEAAA;;;EDiBA,AAAA,eAcC,4BAdqB,MAAc,EAAE,MAAc,EAAE,MAAe;UAC7D,YAEL;iDADwC,MAAI;qDAErC;;;;;;;;;;;4KAAe,YAAU;;;;0HAAlB;;UACT,KAAoC,2BAA9B;;;;;;;;;;;+GAAW;UACvB,KAAO,WACU,MAAI,QACJ,MAAI,QACJ,MAAI,OACd,KAAG;IAJV;;;;;;;;;;2HAAe,YAAU;;;2HAAzB,KAAO;;;wEAAA;UAMP,KAAW;IAAX;;;;;;;;;;6FAAA,KAAW;;;;wEAAA;WACJ,YAAU;GAClB;;;;;;;;;;;;;;;;IAjBD;;;;;uCAAA;;;;;;;;;;;;;;;;4GAAoD;;;;;;uCAApD;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;KAAA;IACpD;qCAAA;;;;;;;;;;;0GAAmC;KAAA;;;;;;;;;;;;;;;;"
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;MAiBA,AAAA,MAcC;;;;;cAdqB,MAAc;cAAE,MAAc;cAAE,MAAe;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;yCAA/C,MAAc,+BAAE,MAAc,+BAAE,MAAe;;;;;;;;;8CAA/C,MAAc;8CAAE,MAAc;8CAAE,MAAe;;;;OAcpE;;;;GACA;EAhCD;;;;;;;;;;;;;;;;;;;;;;;;;;;IAcA;;;;;;;;;;yEAAoD;IACpD;;;;;;;;;yEAAmC;;;;;;;GAiBlC;EChCD,AAAA,kBAAA;oEAAA;;;EDiBA,AAAA,eAcC,4BAdqB,MAAc,EAAE,MAAc,EAAE,MAAe;UAC7D,YAEL;iDADwC,MAAI;qDAErC;;;;;;;;;;;4KAAe,YAAU;;;;0HAAlB;;UACT,KAAoC,2BAA9B;;;;;;;;;;;+GAAW;UACvB,KAAO,WACU,MAAI,QACJ,MAAI,QACJ,MAAI,OACd,KAAG;IAJV;;;;;;;;;;2HAAe,YAAU;;;2HAAzB,KAAO;;;wEAAA;UAMP,KAAW;IAAX;;;;;;;;;;6FAAA,KAAW;;;;wEAAA;WACJ,YAAU;GAClB;;;;;;;;;;;;;;;;IAjBD;;;;;uCAAA;;;;;;;;;;;;;;;;4GAAoD;;;;;;uCAApD;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;KAAA;IACpD;qCAAA;;;;;;;;;;;0GAAmC;KAAA;;;;;;;;;;;;;;;;;;"
 }
