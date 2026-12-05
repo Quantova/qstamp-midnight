@@ -39,6 +39,6 @@ The script builds the wallet, syncs it, waits until it is funded, deploys the an
 
 ## Status
 
-The contract compiles, the commitment core and the anchor circuit pass offline self tests, and the live anchor and verify path has run end to end on a Midnight devnet. A sample run deployed the anchor contract, anchored the Merkle root `300fd1fd1ca8ae87f8f78be3a935512f0f86d33ab39cc51a2e9a309be6ee9aa1` and then read the public state back and confirmed the stored root matches, with commitment `9dfbe6bc5b3556d14598c082c74dc9984954345faf1c5409392d16ba66aff66e`. It ran against midnight node 2.1.101, indexer 4.4.101 and proof server 9.0.2, using the compiled keys in `contract/managed/QStamp/keys`.
+The contract compiles, the commitment core and the anchor circuit pass offline self tests, and the live anchor and verify path has run end to end on the public Preview network. A sample run deployed the anchor contract at `1d9f0efb2f7648ae2fdc779b9864ebecec7183c2e780d3c8875d95241bcb5347`, anchored the Merkle root `4c1a0564e32e3edd3d75eea0b2cea71a3e63ddcc633a15ab50d0a093f0e864ff` in transaction `27df559720292c22181db6c8b9f2e4ca5ebd2adca94f629d4f7742a6ab4236f5` at block 402342, then read the public state back from the indexer and confirmed the stored root matches, with commitment `a3949f9f130498e822a21c295af9f34d8297340429d3a30d23024718d8be0ff1`. It ran with proof server 9.0.2 and the compiled keys in `contract/managed/QStamp/keys`.
 
 Copyright 2026 Quantova Inc. Licensed under Apache-2.0.
