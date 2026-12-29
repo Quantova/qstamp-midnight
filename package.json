@@ -1,6 +1,6 @@
 {
   "name": "@quantovainc/qstamp-midnight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Post quantum content timestamp anchoring for the Midnight network",
   "type": "module",
   "license": "Apache-2.0",
